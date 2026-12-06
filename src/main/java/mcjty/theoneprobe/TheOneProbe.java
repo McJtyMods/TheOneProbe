@@ -55,6 +55,8 @@ public class TheOneProbe {
 
     public static final ResourceLocation HASPROBE = ResourceLocation.fromNamespaceAndPath(MODID, "hasprobe");
     public static final TagKey<Item> HASPROBE_TAG = TagKey.create(Registries.ITEM, HASPROBE);
+    public static final TagKey<Item> HASPROBE_HAND_TAG = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(MODID, "hasprobe_hand"));
 
     private static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, MODID);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> MATERIAL_DIAMOND_HELMET = ARMOR_MATERIALS.register("diamond_helmet_probe", () -> new ArmorMaterial(
