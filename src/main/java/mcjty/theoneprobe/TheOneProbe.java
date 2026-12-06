@@ -6,6 +6,7 @@ import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeModConfigEvents;
 import java.util.*;
 import mcjty.theoneprobe.api.IProbeInfoEntityProvider;
 import mcjty.theoneprobe.api.IProbeInfoProvider;
+import mcjty.theoneprobe.api.ProbeDataComponents;
 import mcjty.theoneprobe.api.TheOneProbePlugin;
 import mcjty.theoneprobe.apiimpl.TheOneProbeImp;
 import mcjty.theoneprobe.apiimpl.providers.*;
@@ -44,6 +45,8 @@ public class TheOneProbe implements ModInitializer {
 
     public static final ResourceLocation HASPROBE = ResourceLocation.fromNamespaceAndPath(MODID, "hasprobe");
     public static final TagKey<Item> HASPROBE_TAG = TagKey.create(Registries.ITEM, HASPROBE);
+    public static final TagKey<Item> HASPROBE_HAND_TAG = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(MODID, "hasprobe_hand"));
 
     public static final AttachmentType<Boolean> PLAYER_GOT_NOTE =
             AttachmentRegistry.create(
@@ -52,6 +55,7 @@ public class TheOneProbe implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ProbeDataComponents.register();
         NeoForgeModConfigEvents.loading(MODID).register(config -> {
             Config.onLoad(config);
             Config.resolveConfigs();

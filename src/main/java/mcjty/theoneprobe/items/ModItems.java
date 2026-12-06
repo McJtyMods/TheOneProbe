@@ -1,15 +1,19 @@
 package mcjty.theoneprobe.items;
 
+import static mcjty.theoneprobe.TheOneProbe.HASPROBE_HAND_TAG;
 import static mcjty.theoneprobe.TheOneProbe.HASPROBE_TAG;
 
 import mcjty.theoneprobe.TheOneProbe;
+import mcjty.theoneprobe.api.ProbeDataComponents;
 import mcjty.theoneprobe.compat.BaubleTools;
 import net.minecraft.core.Holder;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ArmorMaterials;
+import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -66,14 +70,17 @@ public class ModItems {
         if (stack.getItem() == PROBE || stack.getItem() == CREATIVE_PROBE) {
             return true;
         }
-        return stack.is(HASPROBE_TAG);
+        return stack.is(HASPROBE_HAND_TAG) || stack.has(ProbeDataComponents.PROBE_HAND)
+                || (stack.is(HASPROBE_TAG) && !isHeadEquipment(stack));
     }
 
     private static boolean isProbeHelmet(ItemStack stack) {
-        if (stack.isEmpty()) {
-            return false;
-        }
-        return stack.is(HASPROBE_TAG);
+        return !stack.isEmpty() && (stack.is(HASPROBE_TAG) || stack.has(ProbeDataComponents.PROBE_HEAD));
+    }
+
+    private static boolean isHeadEquipment(ItemStack stack) {
+        Equipable equipment = Equipable.get(stack);
+        return equipment != null && equipment.getEquipmentSlot() == EquipmentSlot.HEAD;
     }
 
     public static boolean hasAProbeSomewhere(Player player) {
@@ -87,8 +94,7 @@ public class ModItems {
     }
 
     private static boolean hasProbeInHelmet(Player player) {
-        ItemStack helmet = player.getInventory().getItem(36+3);
-//        ItemStack helmet = player.inventory.armorInventory.get(3);
+        ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
         return isProbeHelmet(helmet);
     }
 
