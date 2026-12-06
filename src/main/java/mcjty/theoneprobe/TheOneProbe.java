@@ -14,8 +14,10 @@ import mcjty.theoneprobe.rendering.ClientSetup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -48,6 +50,11 @@ import java.util.function.Supplier;
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class TheOneProbe {
     public static final String MODID = "theoneprobe";
+
+    public static final ResourceLocation HASPROBE = new ResourceLocation(MODID, "hasprobe");
+    public static final TagKey<Item> HASPROBE_TAG = TagKey.create(Registries.ITEM, HASPROBE);
+    public static final TagKey<Item> HASPROBE_HAND_TAG = TagKey.create(Registries.ITEM,
+            new ResourceLocation(MODID, "hasprobe_hand"));
 
     public static final Logger logger = LogManager.getLogger();
 

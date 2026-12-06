@@ -1,3 +1,6 @@
+1.20.1-10.0.6:
+- Datapacks can now make items work as probes when held or worn.
+
 1.20.1-10.0.5:
 - Mods can now conditionally hide blocks from the probe entirely.
 - Mods can now hide their entities from the probe entirely, including vehicle control holograms.

@@ -2,14 +2,19 @@ package mcjty.theoneprobe.items;
 
 import mcjty.theoneprobe.TheOneProbe;
 import mcjty.theoneprobe.compat.BaubleTools;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+
+import static mcjty.theoneprobe.TheOneProbe.HASPROBE_HAND_TAG;
+import static mcjty.theoneprobe.TheOneProbe.HASPROBE_TAG;
 
 public class ModItems {
     public static CreativeProbe CREATIVE_PROBE;
@@ -71,20 +76,18 @@ public class ModItems {
         if (stack.getItem() == PROBE || stack.getItem() == CREATIVE_PROBE) {
             return true;
         }
-        if (stack.getTag() == null) {
-            return false;
-        }
-        return stack.getTag().contains(PROBETAG_HAND);
+        CompoundTag tag = stack.getTag();
+        return stack.is(HASPROBE_HAND_TAG) || (tag != null && tag.contains(PROBETAG_HAND))
+                || (stack.is(HASPROBE_TAG) && !isHeadEquipment(stack));
     }
 
     private static boolean isProbeHelmet(ItemStack stack) {
-        if (stack.isEmpty()) {
-            return false;
-        }
-        if (stack.getTag() == null) {
-            return false;
-        }
-        return stack.getTag().contains(PROBETAG);
+        CompoundTag tag = stack.getTag();
+        return !stack.isEmpty() && (stack.is(HASPROBE_TAG) || (tag != null && tag.contains(PROBETAG)));
+    }
+
+    private static boolean isHeadEquipment(ItemStack stack) {
+        return LivingEntity.getEquipmentSlotForItem(stack) == EquipmentSlot.HEAD;
     }
 
     public static boolean hasAProbeSomewhere(Player player) {
@@ -98,8 +101,7 @@ public class ModItems {
     }
 
     private static boolean hasProbeInHelmet(Player player) {
-        ItemStack helmet = player.getInventory().getItem(36+3);
-//        ItemStack helmet = player.inventory.armorInventory.get(3);
+        ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
         return isProbeHelmet(helmet);
     }
 

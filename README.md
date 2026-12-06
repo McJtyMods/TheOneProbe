@@ -25,6 +25,19 @@ This mod also has a flexible API that other mods can use to add more information
         implementation "mcjty.theoneprobe:theoneprobe:${top_version}"
     }
 
+## Probe items in datapacks and mods
+
+Add items to `theoneprobe:hasprobe` to enable the probe when worn in the head
+slot. The same tag enables the probe in either hand for items whose equipment
+slot is something other than the head. Add items to `theoneprobe:hasprobe_hand`
+to enable the probe specifically in either hand, including for helmets intended
+to work while held.
+
+Use `data/theoneprobe/tags/items/hasprobe.json` or `hasprobe_hand.json` in
+a datapack. Mods can also set the NBT key `theoneprobe_hand` on an individual
+stack for use in either hand, or `theoneprobe` for use in the head slot. The
+presence of the key enables probe behavior.
+
 ## Hiding block overlays
 
 Register a side-safe predicate with
