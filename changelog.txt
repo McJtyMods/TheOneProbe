@@ -1,3 +1,7 @@
+26.3-16.0.3-fabric:
+- Mods can make individual item stacks work as probes when held or worn.
+- Tagged probe helmets now require the head slot by default. Datapacks can opt in to held use.
+
 26.3-16.0.2-fabric:
 - Mods can now conditionally hide blocks and entities from the probe entirely.
 

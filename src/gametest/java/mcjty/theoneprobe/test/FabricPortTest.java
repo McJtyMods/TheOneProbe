@@ -3,6 +3,7 @@ package mcjty.theoneprobe.test;
 import io.netty.buffer.Unpooled;
 import mcjty.theoneprobe.TheOneProbe;
 import mcjty.theoneprobe.api.FluidStack;
+import mcjty.theoneprobe.api.ProbeDataComponents;
 import mcjty.theoneprobe.api.ProbeMode;
 import mcjty.theoneprobe.api.TankReference;
 import mcjty.theoneprobe.apiimpl.ProbeInfo;
@@ -23,6 +24,10 @@ import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Unit;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -44,11 +49,15 @@ public class FabricPortTest implements FabricClientGameTest {
                 var player = server.getPlayerList().getPlayers().getFirst();
                 check(player.getAttachedOrCreate(TheOneProbe.PLAYER_GOT_NOTE), "Join should record receipt of the note");
                 check(player.getInventory().contains(new ItemStack(ModItems.PROBE_NOTE)), "Join should give a probe note");
-                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(ModItems.PROBE));
+                testProbeSlots(player);
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.PROBE));
                 server.overworld().setBlockAndUpdate(new BlockPos(0, -59, 0), net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
                 var chest = (net.minecraft.world.level.block.entity.ChestBlockEntity) server.overworld().getBlockEntity(new BlockPos(0, -59, 0));
                 chest.setItem(0, new ItemStack(Items.DIAMOND, 7));
             });
+            context.waitFor(client -> ModItems.isProbeInHand(client.player.getOffhandItem()));
+            context.runOnClient(client -> check(client.player.getOffhandItem().has(ProbeDataComponents.PROBE_HAND),
+                    "The server should synchronize a stack's hand probe component"));
             context.runOnClient(client -> testFluidCodec(client.level.registryAccess()));
             context.runOnClient(client -> ClientPlayNetworking.send(new PacketGetInfo(
                     Level.OVERWORLD, new BlockPos(0, -59, 0), ProbeMode.EXTENDED, Direction.UP,
@@ -72,6 +81,40 @@ public class FabricPortTest implements FabricClientGameTest {
             context.waitTicks(2);
             context.setScreen(() -> null);
         }
+    }
+
+    private static void testProbeSlots(Player player) {
+        ItemStack probeHelmet = new ItemStack(ModItems.IRON_HELMET_PROBE);
+        player.setItemInHand(InteractionHand.MAIN_HAND, probeHelmet);
+        check(!ModItems.hasAProbeSomewhere(player), "A probe helmet should be inactive in hand");
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        player.setItemSlot(EquipmentSlot.HEAD, probeHelmet);
+        check(ModItems.hasAProbeSomewhere(player), "A probe helmet should work when worn");
+
+        ItemStack handTaggedHelmet = new ItemStack(Items.LEATHER_HELMET);
+        player.setItemSlot(EquipmentSlot.HEAD, handTaggedHelmet);
+        check(!ModItems.hasAProbeSomewhere(player), "A helmet tagged for held use should be inactive when worn");
+        player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+        player.setItemInHand(InteractionHand.OFF_HAND, handTaggedHelmet);
+        check(ModItems.hasAProbeSomewhere(player), "A helmet tagged for held use should work in the offhand");
+        player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        check(ModItems.isProbeInHand(new ItemStack(Items.SHEARS)), "A tool in the existing tag should still work in hand");
+
+        ItemStack marked = new ItemStack(Items.STICK);
+        ItemStack unmarked = marked.copy();
+        marked.set(ProbeDataComponents.PROBE_HEAD, Unit.INSTANCE);
+        player.setItemInHand(InteractionHand.MAIN_HAND, marked);
+        check(!ModItems.hasAProbeSomewhere(player), "A head probe component should be inactive in hand");
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        player.setItemSlot(EquipmentSlot.HEAD, marked);
+        check(ModItems.hasAProbeSomewhere(player), "The head component should enable the probe when worn");
+        marked.remove(ProbeDataComponents.PROBE_HEAD);
+        marked.set(ProbeDataComponents.PROBE_HAND, Unit.INSTANCE);
+        check(!ModItems.hasAProbeSomewhere(player), "A hand probe component should be inactive when worn");
+        check(!ModItems.isProbeInHand(unmarked), "An unmarked copy of the same item should remain inactive");
+        player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+        player.setItemInHand(InteractionHand.OFF_HAND, marked);
+        check(ModItems.hasAProbeSomewhere(player), "The hand component should enable the probe when held");
     }
 
     private static boolean containsDiamond(mcjty.theoneprobe.apiimpl.elements.AbstractElementPanel panel) {

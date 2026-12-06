@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import mcjty.theoneprobe.commands.ModCommands;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import mcjty.theoneprobe.network.FabricNetworking;
+import mcjty.theoneprobe.api.ProbeDataComponents;
 import mcjty.theoneprobe.api.TheOneProbePlugin;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -45,6 +46,8 @@ public class TheOneProbe implements ModInitializer {
 
     public static final Identifier HASPROBE = Identifier.fromNamespaceAndPath(MODID, "hasprobe");
     public static final TagKey<Item> HASPROBE_TAG = TagKey.create(Registries.ITEM, HASPROBE);
+    public static final TagKey<Item> HASPROBE_HAND_TAG = TagKey.create(Registries.ITEM,
+            Identifier.fromNamespaceAndPath(MODID, "hasprobe_hand"));
 
     public static final AttachmentType<Boolean> PLAYER_GOT_NOTE =
             AttachmentRegistry.create(
@@ -53,6 +56,7 @@ public class TheOneProbe implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ProbeDataComponents.register();
         ModConfigEvents.loading(MODID).register(config -> {
             Config.onLoad(config);
             Config.resolveConfigs();
