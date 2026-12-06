@@ -52,6 +52,8 @@ public class TheOneProbe {
 
     public static final Identifier HASPROBE = Identifier.fromNamespaceAndPath(MODID, "hasprobe");
     public static final TagKey<Item> HASPROBE_TAG = TagKey.create(Registries.ITEM, HASPROBE);
+    public static final TagKey<Item> HASPROBE_HAND_TAG = TagKey.create(Registries.ITEM,
+            Identifier.fromNamespaceAndPath(MODID, "hasprobe_hand"));
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, MODID);
     public static final Supplier<AttachmentType<Boolean>> ATTACHMENT_TYPE_PLAYER_GOT_NOTE = ATTACHMENT_TYPES.register("playergotnote", () -> AttachmentType.builder(() -> false)
