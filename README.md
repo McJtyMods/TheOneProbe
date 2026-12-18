@@ -2,16 +2,14 @@
 # The One Probe (TOP) - Minecraft Mod
 _More immersive alternative for WAILA_
 
-## Fabric 26.3
+## Fabric 26.4
 
-This branch targets Minecraft 26.3, Fabric Loader 0.19.5 or newer, and Java 25.
+This branch targets Minecraft 26.4, Fabric Loader 0.20.1 or newer, and Java 25.
 Install the mod on both the client and server alongside **Fabric API** and
-**Forge Config API Port 26.3.1 or newer**. Team Reborn Energy API is bundled.
+**Forge Config API Port 26.4.2 or newer**. Team Reborn Energy API is bundled.
 The existing `theoneprobe-common.toml` and `theoneprobe-client.toml` configuration
 format is preserved. Open the settings by using a probe or running `/top config`;
 `/top need` opens the introduction note.
-
-Build with a Java 25 JDK:
 
 Install a Java 25 JDK before building. `gradle/gradle-daemon-jvm.properties`
 selects Java 25 for Gradle itself, including when your shell defaults to Java 17.
@@ -24,7 +22,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 ```
 
 ```sh
-./gradlew build
+./gradlew build apiJar
 ./gradlew runClient
 ./gradlew runServer
 ```
@@ -34,6 +32,10 @@ Run `./gradlew runClientGameTest` to exercise client/server packet exchange,
 chest inspection, fluid component serialization, the welcome note, and command
 screens in a temporary singleplayer world. This requires a graphical display.
 The test mod is kept in `src/gametest` and is excluded from the release jar.
+
+In MultiWorkspace, use `./gradlew :TheOneProbe:build :TheOneProbe:apiJar` and
+declare `top()` in dependent mods. The version for mod metadata is
+`26.4-17.0.0-fabric`.
 
 ### Fabric addons
 
@@ -73,7 +75,7 @@ The purpose of this mod is to show on-screen information about the block you are
 
 This mod is very configurable so you can disable all the features mentioned above if they do not fit your playing style or modpack.
 
-This mod also has a flexible API that other mods can use to add more information. Deep Resonance will use this mod to show information about the crystals and liquids. RFTools will also have support for this mod. The API can be found [here](https://github.com/McJty/TheOneProbe/tree/master/src/main/java/mcjty/theoneprobe/api).
+This mod also has a flexible API that other mods can use to add more information. Deep Resonance will use this mod to show information about the crystals and liquids. RFTools will also have support for this mod. The API can be found [here](src/main/java/mcjty/theoneprobe/api).
 
 ***
 

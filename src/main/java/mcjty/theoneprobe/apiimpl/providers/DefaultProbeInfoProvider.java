@@ -9,6 +9,7 @@ import mcjty.theoneprobe.apiimpl.ProbeConfig;
 import mcjty.theoneprobe.apiimpl.elements.ElementProgress;
 import mcjty.theoneprobe.config.Config;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -328,7 +329,7 @@ public class DefaultProbeInfoProvider implements IProbeInfoProvider {
                 FluidStack fluidStack = new FluidStack(fluid, 1000);
 
                 horizontal.fluid(fluidStack, probeInfo.defaultIconStyle().width(20));
-                ItemStack bucketStack = new ItemStack(fluid.getBucket());
+                ItemStack bucketStack = new ItemStack(BuiltInRegistries.ITEM.getOrThrow(fluid.getBucket()));
                 if (!bucketStack.isEmpty()) {
                     horizontal.item(bucketStack);
                 }

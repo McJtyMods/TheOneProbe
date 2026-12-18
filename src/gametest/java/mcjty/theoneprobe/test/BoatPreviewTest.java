@@ -56,7 +56,7 @@ public class BoatPreviewTest implements FabricClientGameTest {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
             for (int i = 0; i < entities.size(); i++) {
                 RenderHelper.renderEntity(entities.get(i), graphics, 10 + i * 60, 10, 50, 50, 20.0f);
             }

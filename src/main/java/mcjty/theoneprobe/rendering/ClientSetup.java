@@ -1,6 +1,5 @@
 package mcjty.theoneprobe.rendering;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -49,7 +48,7 @@ public class ClientSetup implements ClientModInitializer {
                 Identifier.fromNamespaceAndPath("theoneprobe", "overlay"), this::renderOverlay);
     }
 
-    private void renderOverlay(GuiGraphicsExtractor graphics, DeltaTracker partialTick) {
+    private void renderOverlay(GuiGraphicsExtractor graphics) {
         if (Minecraft.getInstance().player == null) return;
         if (Config.holdKeyToMakeVisible.get()) {
             if (!KeyBindings.toggleVisible.isDown()) {
@@ -61,18 +60,19 @@ public class ClientSetup implements ClientModInitializer {
             }
         }
 
+        float partialTicks = graphics.deltaTracker().getGameTimeDeltaPartialTick(true);
         if (hasItemInEitherHand(ModItems.CREATIVE_PROBE)) {
-            OverlayRenderer.renderHUD(ProbeMode.DEBUG, graphics, partialTick.getGameTimeDeltaPartialTick(true));
+            OverlayRenderer.renderHUD(ProbeMode.DEBUG, graphics, partialTicks);
         } else {
             switch (Config.needsProbe.get()) {
                 case PROBE_NOTNEEDED:
                 case PROBE_NEEDEDFOREXTENDED:
-                    OverlayRenderer.renderHUD(getModeForPlayer(), graphics, partialTick.getGameTimeDeltaPartialTick(true));
+                    OverlayRenderer.renderHUD(getModeForPlayer(), graphics, partialTicks);
                     break;
                 case PROBE_NEEDED:
                 case PROBE_NEEDEDHARD:
                     if (ModItems.hasAProbeSomewhere(Minecraft.getInstance().player)) {
-                        OverlayRenderer.renderHUD(getModeForPlayer(), graphics, partialTick.getGameTimeDeltaPartialTick(true));
+                        OverlayRenderer.renderHUD(getModeForPlayer(), graphics, partialTicks);
                     }
                     break;
             }

@@ -8,7 +8,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
@@ -70,15 +70,15 @@ public class ElementProgressRender {
     private static void renderLifeBar(long current, GuiGraphicsExtractor graphics, int x, int y, int w, int h) {
         if (current * 4 >= w) {
             // Shortened view
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_FULL, x, y, 9, 9);
+            graphics.blitSprite(GuiPipeline.TEXTURED, HEART_FULL, x, y, 9, 9);
             RenderHelper.renderText(Minecraft.getInstance(), graphics, x + 12, y, ChatFormatting.WHITE + String.valueOf((current / 2)));
         } else {
             for (int i = 0; i < current / 2; i++) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_FULL, x, y, 9, 9);
+                graphics.blitSprite(GuiPipeline.TEXTURED, HEART_FULL, x, y, 9, 9);
                 x += 8;
             }
             if (current % 2 != 0) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_HALF, x, y, 9, 9);
+                graphics.blitSprite(GuiPipeline.TEXTURED, HEART_HALF, x, y, 9, 9);
             }
         }
     }
@@ -86,15 +86,15 @@ public class ElementProgressRender {
     private static void renderArmorBar(long current, GuiGraphicsExtractor graphics, int x, int y, int w, int h) {
         if (current * 4 >= w) {
             // Shortened view
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARMOR_FULL, x, y, 9, 9);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ARMOR_FULL, x, y, 9, 9);
             RenderHelper.renderText(Minecraft.getInstance(), graphics, x + 12, y, ChatFormatting.WHITE + String.valueOf((current / 2)));
         } else {
             for (int i = 0; i < current / 2; i++) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARMOR_FULL, x, y, 9, 9);
+                graphics.blitSprite(GuiPipeline.TEXTURED, ARMOR_FULL, x, y, 9, 9);
                 x += 8;
             }
             if (current % 2 != 0) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARMOR_HALF, x, y, 9, 9);
+                graphics.blitSprite(GuiPipeline.TEXTURED, ARMOR_HALF, x, y, 9, 9);
             }
         }
     }
@@ -124,7 +124,7 @@ public class ElementProgressRender {
             while (lvl > 0) {
                 int maxX = Math.min(16, lvl);
                 lvl -= maxX;
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, liquidIcon, x + start, y + 1, maxX, height - 2, color);
+                graphics.blitSprite(GuiPipeline.TEXTURED, liquidIcon, x + start, y + 1, maxX, height - 2, color);
                 start += maxX;
             }
         }
