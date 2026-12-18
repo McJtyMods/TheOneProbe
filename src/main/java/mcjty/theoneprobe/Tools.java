@@ -6,13 +6,10 @@ import io.netty.handler.codec.EncoderException;
 import mcjty.theoneprobe.api.IProbeConfig;
 import mcjty.theoneprobe.api.ProbeMode;
 import mcjty.theoneprobe.config.Config;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
@@ -50,25 +47,30 @@ public class Tools {
     }
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ItemStack> SAFE_ITEMSTACK_STREAM_CODEC = new StreamCodec<>() {
-        private static final StreamCodec<RegistryFriendlyByteBuf, Holder<Item>> ITEM_STREAM_CODEC = ByteBufCodecs.holderRegistry(Registries.ITEM);
 
+        @Override
         public ItemStack decode(RegistryFriendlyByteBuf buf) {
             return ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
         }
 
+        @Override
         public void encode(RegistryFriendlyByteBuf buf, ItemStack stack) {
             if (stack.isEmpty()) {
                 buf.writeVarInt(0);
             } else {
                 buf.writeVarInt(stack.getCount());
-                ITEM_STREAM_CODEC.encode(buf, stack.typeHolder());
-                RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), buf.registryAccess());
-                DataComponentPatch.STREAM_CODEC.encode(buffer, stack.getComponentsPatch());
-                if (buffer.writerIndex() <= Config.maxPacketToServer.get()) {
-                    DataComponentPatch.STREAM_CODEC.encode(buf, stack.getComponentsPatch());
-                } else {
-                    ItemStack copy = new ItemStack(stack.getItem(), stack.getCount());
-                    DataComponentPatch.STREAM_CODEC.encode(buf, copy.getComponentsPatch());
+                Item.STREAM_CODEC.encode(buf, stack.typeHolder());
+                RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(
+                        Unpooled.buffer(), buf.registries(), buf.ids(), buf.getConnectionType());
+                try {
+                    DataComponentPatch.STREAM_CODEC.encode(buffer, stack.getComponentsPatch());
+                    if (buffer.readableBytes() <= Config.maxPacketToServer.get()) {
+                        buf.writeBytes(buffer);
+                    } else {
+                        DataComponentPatch.STREAM_CODEC.encode(buf, DataComponentPatch.EMPTY);
+                    }
+                } finally {
+                    buffer.release();
                 }
             }
         }

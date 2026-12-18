@@ -2,6 +2,14 @@
 # The One Probe (TOP) - Minecraft Mod
 _More immersive alternative for WAILA_
 
+## NeoForge 26.4
+
+Use JDK 25 and NeoForge 26.4.0.34-beta or newer for Minecraft 26.4.
+Run `./gradlew build apiJar` to create the playable and API jars in `build/libs/`.
+In MultiWorkspace, use `./gradlew :TheOneProbe:build :TheOneProbe:apiJar` and
+declare `top()` in dependent mods. The version for mod metadata is
+`26.4_neo-17.0.0`. Keep using the `getTheOneProbe` IMC callback for providers.
+
 ## Introduction to The One Probe (TOP)
 
 The One Probe (or TOP in short) is a more immersive version of WAILA. You don't get to see the information tooltip all the time but only when you have the probe in your hand (note that this mod can be configured to show the information all the time just like WAILA).
@@ -10,7 +18,7 @@ The purpose of this mod is to show on-screen information about the block you are
 
 This mod is very configurable so you can disable all the features mentioned above if they do not fit your playing style or modpack.
 
-This mod also has a flexible API that other mods can use to add more information. Deep Resonance will use this mod to show information about the crystals and liquids. RFTools will also have support for this mod. The API can be found [here](https://github.com/McJty/TheOneProbe/tree/master/src/main/java/mcjty/theoneprobe/api).
+This mod also has a flexible API that other mods can use to add more information. Deep Resonance will use this mod to show information about the crystals and liquids. RFTools will also have support for this mod. The API can be found [here](src/main/java/mcjty/theoneprobe/api).
 
 ***
 

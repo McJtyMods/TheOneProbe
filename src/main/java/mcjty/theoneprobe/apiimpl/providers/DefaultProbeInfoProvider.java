@@ -44,7 +44,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import static mcjty.theoneprobe.api.TextStyleClass.*;
-import static net.neoforged.neoforge.fluids.FluidType.BUCKET_VOLUME;
+import static net.neoforged.neoforge.fluids.FluidInstance.BUCKET_VOLUME;
 
 public class DefaultProbeInfoProvider implements IProbeInfoProvider {
 
@@ -260,7 +260,7 @@ public class DefaultProbeInfoProvider implements IProbeInfoProvider {
         			.suffix(text));
         } else {
             if (!fluidStack.isEmpty()) {
-                probeInfo.text(CompoundText.create().style(NAME).text("Liquid:").info(fluidStack.getFluidType().getDescriptionId(fluidStack)));
+                probeInfo.text(CompoundText.create().style(NAME).text("Liquid:").info(fluidStack.getHoverName()));
             }
             if (config.getTankMode() == 2) {
                 probeInfo.progress(contents, maxContents,
@@ -348,13 +348,13 @@ public class DefaultProbeInfoProvider implements IProbeInfoProvider {
                 FluidStack fluidStack = new FluidStack(fluid, BUCKET_VOLUME);
 
                 horizontal.fluid(fluidStack, probeInfo.defaultIconStyle().width(20));
-                ItemStack bucketStack = new ItemStack(fluid.getBucket());
+                ItemStack bucketStack = fluid.getBucket(world, pos, fluidState);
                 if (!bucketStack.isEmpty()) {
                     horizontal.item(bucketStack);
                 }
 
                 horizontal.vertical()
-                        .text(CompoundText.create().name(fluidStack.getFluidType().getDescriptionId(fluidStack)))
+                        .text(CompoundText.create().name(fluidStack.getHoverName()))
                         .text(CompoundText.create().style(MODNAME).text(modName));
                 return;
             }

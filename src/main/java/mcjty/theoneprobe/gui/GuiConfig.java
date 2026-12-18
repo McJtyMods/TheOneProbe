@@ -11,8 +11,8 @@ import mcjty.theoneprobe.config.Config;
 import mcjty.theoneprobe.rendering.RenderHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -80,13 +80,13 @@ public class GuiConfig extends Screen {
 
     @Override
     protected void extractMenuBackground(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiLeft + WIDTH, y, 0.0f, 0.0f, 256, 256, 256, 256);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, scene, guiLeft, y, 0.0f, 0.0f, 256, 256, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, background, guiLeft + WIDTH, y, 0.0f, 0.0f, 256, 256, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, scene, guiLeft, y, 0.0f, 0.0f, 256, 256, 256, 256);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         renderProbe(graphics);
 
         int x = WIDTH + guiLeft + 10;

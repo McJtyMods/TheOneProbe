@@ -69,13 +69,7 @@ public class ModItems {
         return !stack.isEmpty() && (stack.is(HASPROBE_TAG) || stack.canPerformAction(ProbeItemAbilities.PROBE_HEAD));
     }
 
-    @SuppressWarnings("removal")
     private static boolean isHeadEquipment(ItemStack stack) {
-        // NeoForge still gives the legacy equipment slot hook priority over the component.
-        EquipmentSlot slot = stack.getEquipmentSlot();
-        if (slot != null) {
-            return slot == EquipmentSlot.HEAD;
-        }
         Equippable equipment = stack.get(DataComponents.EQUIPPABLE);
         return equipment != null && equipment.slot() == EquipmentSlot.HEAD;
     }

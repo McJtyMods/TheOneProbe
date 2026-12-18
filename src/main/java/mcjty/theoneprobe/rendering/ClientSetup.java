@@ -8,6 +8,7 @@ import mcjty.theoneprobe.items.ModItems;
 import mcjty.theoneprobe.keys.KeyBindings;
 import mcjty.theoneprobe.keys.KeyInputHandler;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -17,9 +18,9 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 import static mcjty.theoneprobe.config.Config.*;
@@ -52,13 +53,10 @@ public class ClientSetup {
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
-    public void renderGameOverlayEvent(RenderGuiLayerEvent.Pre event) {
-        if (!event.getName().equals(VanillaGuiLayers.TITLE)) {
+    public void renderGameOverlayEvent(RenderHudLayerEvent.Pre event) {
+        if (!event.getName().equals(VanillaHudLayers.TITLE)) {
             return;
         }
-//        if (event.getType() != RenderGuiOverlayEvent.ElementType.TEXT) {
-//            return;
-//        }
 
         if (Config.holdKeyToMakeVisible.get()) {
             if (!KeyBindings.toggleVisible.isDown()) {
@@ -70,18 +68,20 @@ public class ClientSetup {
             }
         }
 
+        GuiGraphicsExtractor graphics = event.getGuiGraphics();
+        float partialTicks = graphics.deltaTracker().getGameTimeDeltaPartialTick(true);
         if (hasItemInEitherHand(ModItems.CREATIVE_PROBE)) {
-            OverlayRenderer.renderHUD(ProbeMode.DEBUG, event.getGuiGraphics(), event.getPartialTick().getGameTimeDeltaPartialTick(true));
+            OverlayRenderer.renderHUD(ProbeMode.DEBUG, graphics, partialTicks);
         } else {
             switch (Config.needsProbe.get()) {
                 case PROBE_NOTNEEDED:
                 case PROBE_NEEDEDFOREXTENDED:
-                    OverlayRenderer.renderHUD(getModeForPlayer(), event.getGuiGraphics(), event.getPartialTick().getGameTimeDeltaPartialTick(true));
+                    OverlayRenderer.renderHUD(getModeForPlayer(), graphics, partialTicks);
                     break;
                 case PROBE_NEEDED:
                 case PROBE_NEEDEDHARD:
                     if (ModItems.hasAProbeSomewhere(Minecraft.getInstance().player)) {
-                        OverlayRenderer.renderHUD(getModeForPlayer(), event.getGuiGraphics(), event.getPartialTick().getGameTimeDeltaPartialTick(true));
+                        OverlayRenderer.renderHUD(getModeForPlayer(), graphics, partialTicks);
                     }
                     break;
             }

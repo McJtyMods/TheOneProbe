@@ -12,7 +12,7 @@ file="META-INF/accesstransformer.cfg"
 
 [[mods]]
 modId="theoneprobe"
-version="${file.jarVersion}"
+version="${version}"
 displayName="The One Probe"
 #updateJSONURL="http://myurl.me/" #optional
 description='''
@@ -23,12 +23,12 @@ probe required if you so desire.
 [[dependencies.theoneprobe]]
     modId="neoforge"
     type="required"
-    versionRange="[26.3.0.83,)"
+    versionRange="${neo_version_range}"
     ordering="NONE"
     side="BOTH"
 [[dependencies.theoneprobe]]
     modId="minecraft"
     type="required"
-    versionRange="[26.3]"
+    versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
