@@ -51,8 +51,9 @@ loom {
 }
 
 processResources {
-    inputs.property 'version', project.version
-    filesMatching('fabric.mod.json') { expand version: project.version }
+    def metadata = [version: project.version, minecraft_version_range: minecraft_version_range]
+    inputs.properties metadata
+    filesMatching('fabric.mod.json') { expand metadata }
 }
 
 jar {
@@ -161,7 +162,7 @@ publisher {
     changelog.set({ getPublishChangelog.call() })
     projectVersion.set(project.version.toString())
     displayName.set("${mod_name} - ${project.version}")
-    gameVersions.set([project.minecraft_version.toString()])
+    gameVersions.set([project.minecraft_version.toString(), '26.4.1'])
     loaders.set(['fabric'])
     curseEnvironment.set('both')
     javaVersions.add(JavaVersion.VERSION_25)

@@ -4,7 +4,8 @@ _More immersive alternative for WAILA_
 
 ## Fabric 26.4
 
-This branch targets Minecraft 26.4, Fabric Loader 0.20.1 or newer, and Java 25.
+This branch supports Minecraft 26.4 and its hotfixes, including 26.4.1.
+Use Fabric Loader 0.20.1 or newer and Java 25.
 Install the mod on both the client and server alongside **Fabric API** and
 **Forge Config API Port 26.4.2 or newer**. Team Reborn Energy API is bundled.
 The existing `theoneprobe-common.toml` and `theoneprobe-client.toml` configuration
@@ -35,7 +36,7 @@ The test mod is kept in `src/gametest` and is excluded from the release jar.
 
 In MultiWorkspace, use `./gradlew :TheOneProbe:build :TheOneProbe:apiJar` and
 declare `top()` in dependent mods. The version for mod metadata is
-`26.4-17.0.0-fabric`.
+`26.4-17.0.1-fabric`.
 
 ### Fabric addons
 

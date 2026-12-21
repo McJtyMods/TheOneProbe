@@ -1,3 +1,6 @@
+26.4-17.0.1-fabric:
+- Fixed The One Probe refusing to load on Minecraft 26.4.1 and later 26.4 hotfixes (#680).
+
 26.4-17.0.0-fabric:
 - Port to Minecraft 26.4 on Fabric.
 
