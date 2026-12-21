@@ -189,7 +189,7 @@ publisher {
     changelog.set({ getPublishChangelog.call() })
     projectVersion.set(project.version.toString())
     displayName.set("${mod_name} - ${project.version}")
-    gameVersions.set([project.minecraft_version.toString()])
+    gameVersions.set([project.minecraft_version.toString(), '26.4.1'])
     loaders.set(['neoforge'])
     curseEnvironment.set('both')
     javaVersions.add(JavaVersion.VERSION_25)

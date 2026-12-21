@@ -4,11 +4,12 @@ _More immersive alternative for WAILA_
 
 ## NeoForge 26.4
 
-Use JDK 25 and NeoForge 26.4.0.34-beta or newer for Minecraft 26.4.
+This branch supports Minecraft 26.4 and its hotfixes, including 26.4.1.
+Use JDK 25 and a matching NeoForge build (26.4.0.34-beta or newer).
 Run `./gradlew build apiJar` to create the playable and API jars in `build/libs/`.
 In MultiWorkspace, use `./gradlew :TheOneProbe:build :TheOneProbe:apiJar` and
 declare `top()` in dependent mods. The version for mod metadata is
-`26.4_neo-17.0.0`. Keep using the `getTheOneProbe` IMC callback for providers.
+`26.4_neo-17.0.1`. Keep using the `getTheOneProbe` IMC callback for providers.
 
 ## Introduction to The One Probe (TOP)
 
